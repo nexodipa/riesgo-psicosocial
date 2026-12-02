@@ -10,8 +10,7 @@ import {
 import { levelFor, RespondentScore, scoreRespondent, validateResponses } from './scoring';
 
 /**
- * Registro anónimo de un cuestionario. No lleva nombre, cédula ni correo:
- * el instrumento oficial es anónimo y no solicita datos personales.
+ * Registro de demostración. Los datos demográficos y el texto libre pueden identificar a alguien.
  */
 export interface ResponseRecord {
   responses: number[];
@@ -175,7 +174,12 @@ function csvEscape(value: string): string {
   return /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
-export function toCsv(records: ReadonlyArray<ResponseRecord>): string {
+function spreadsheetText(value: string): string {
+  // Treat control characters and formula markers as text before CSV quoting.
+  return /^(?:[\t\r\n]|[\s\uFEFF]*[=+\-@＝＋－＠])/.test(value) ? "'" + value : value;
+}
+
+function serializeCsv(records: ReadonlyArray<ResponseRecord>, spreadsheet: boolean): string {
   const rows = records.map((r) =>
     [
       r.date ?? '',
@@ -183,10 +187,20 @@ export function toCsv(records: ReadonlyArray<ResponseRecord>): string {
       ...r.responses.map(String),
       r.comment ?? '',
     ]
-      .map(csvEscape)
+      .map((value) => csvEscape(spreadsheet ? spreadsheetText(value) : value))
       .join(','),
   );
   return [CSV_HEADER.join(','), ...rows].join('\n');
+}
+
+/** Lossless CSV-format backup for import into this application, not a spreadsheet. */
+export function toCsv(records: ReadonlyArray<ResponseRecord>): string {
+  return serializeCsv(records, false);
+}
+
+/** Spreadsheet display export; not for backup or reimport. */
+export function toSpreadsheetCsv(records: ReadonlyArray<ResponseRecord>): string {
+  return serializeCsv(records, true);
 }
 
 function parseCsvLine(line: string): string[] {

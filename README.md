@@ -2,6 +2,8 @@
 
 Captura, cálculo e informe del **Cuestionario de evaluación de riesgo psicosocial del Ministerio del Trabajo del Ecuador** (58 ítems, 8 dimensiones). Proyecto de Nexo Digital Partners.
 
+> Demostración independiente. Usa únicamente datos ficticios. No es una herramienta oficial del Ministerio ni una evaluación laboral real.
+
 ## Qué resuelve
 
 El Ministerio publica gratis el cuestionario, la guía y una herramienta de tabulación en hoja de cálculo, pero el analista debe transcribir a mano cada cuestionario en papel. Esta aplicación aporta:
@@ -10,8 +12,8 @@ El Ministerio publica gratis el cuestionario, la guía y una herramienta de tabu
 - **Aplicación en pantalla:** la persona responde sola y ve su resultado al terminar.
 - **Resultados consolidados:** personas por nivel de riesgo en cada dimensión y área de «Otros puntos importantes», prioridades y cortes por grupo.
 - **Informe imprimible** (A4, guardable en PDF) con la interpretación oficial de cada nivel.
-- **Anonimato:** sin nombre ni datos personales; los subgrupos de menos de 5 personas se ocultan.
-- **Privacidad:** todo ocurre en el navegador; los datos no salen del equipo. Respaldo con exportación e importación CSV.
+- **Segmentación:** las tablas ocultan subgrupos de menos de 5 registros. Esto no garantiza anonimato: el texto libre y los datos demográficos pueden identificar a alguien.
+- **Almacenamiento:** el navegador conserva los datos sin cifrado. Usa CSV para la hoja de cálculo y el archivo `.psico-backup` solo para restaurar en la aplicación. No abras el respaldo en una hoja de cálculo.
 
 ## Fidelidad al instrumento
 

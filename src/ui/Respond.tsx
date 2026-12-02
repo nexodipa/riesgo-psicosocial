@@ -33,7 +33,7 @@ export function Respond({ appliedOn, onAdd }: { appliedOn: string; onAdd: (recor
     return (
       <Card title="Gracias por responder">
         <p className="mb-4 text-sm text-neutral-700">
-          Tus respuestas se guardaron de forma anónima. Este es tu resultado individual; nadie más lo verá asociado a tu nombre.
+          Las respuestas de demostración se guardaron en este navegador. Este resultado es ilustrativo.
         </p>
         <p className="mb-4 text-lg">
           Resultado global: <strong>{result.global.score}</strong> de 232 · <LevelBadge level={result.global.level} />
@@ -52,7 +52,7 @@ export function Respond({ appliedOn, onAdd }: { appliedOn: string; onAdd: (recor
           ))}
         </ul>
         <button className={`${ghostButtonClass} mt-5`} onClick={reset}>
-          Registrar a otra persona
+          Probar otra respuesta ficticia
         </button>
       </Card>
     );
@@ -64,8 +64,8 @@ export function Respond({ appliedOn, onAdd }: { appliedOn: string; onAdd: (recor
     <div className="space-y-5">
       <Card title="Instrucciones">
         <ul className="list-disc space-y-1 pl-5 text-sm text-neutral-700">
-          <li>El cuestionario es anónimo: no se pide nombre ni datos personales.</li>
-          <li>La información es confidencial y se usa solo para planificar medidas de prevención.</li>
+          <li>Usa solo respuestas, categorías y comentarios ficticios.</li>
+          <li>Los datos se guardan en este navegador sin cifrado. No uses este sitio para una evaluación real.</li>
           <li>Completarlo toma entre 15 y 20 minutos. No hay respuestas correctas o incorrectas.</li>
           <li>Es obligatorio contestar todos los ítems.</li>
         </ul>

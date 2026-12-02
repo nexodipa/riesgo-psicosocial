@@ -23,13 +23,17 @@ export function App() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent)]">Nexo Digital Partners</p>
           <h1 className="text-2xl font-bold">Riesgo psicosocial</h1>
           <p className="text-sm text-neutral-600">
-            Cuestionario oficial del Ministerio del Trabajo: captura, cálculo e informe.
+            Demostración independiente basada en el cuestionario del Ministerio del Trabajo.
           </p>
         </div>
         <p className="text-sm tabular-nums text-neutral-600">
           <strong>{workspace.records.length}</strong> cuestionarios guardados
         </p>
       </header>
+
+      <aside className="no-print mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-neutral-900">
+        Solo datos ficticios. No introduzcas ni importes respuestas reales, datos de salud ni información identificable.
+      </aside>
 
       <nav className="no-print mb-5 flex gap-1 border-b border-neutral-300" aria-label="Secciones">
         {TABS.map((t) => (

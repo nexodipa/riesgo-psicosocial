@@ -14,7 +14,7 @@ import {
   scoreRespondent,
   validateResponses,
 } from './scoring';
-import { aggregate, fromCsv, ResponseRecord, segmentBy, toCsv } from './aggregate';
+import { aggregate, fromCsv, ResponseRecord, segmentBy, toCsv, toSpreadsheetCsv } from './aggregate';
 
 const all = (value: number) => Array.from({ length: ITEM_COUNT }, () => value);
 
@@ -238,5 +238,33 @@ describe('CSV', () => {
   it('no incluye ningún identificador personal en las columnas', () => {
     const header = toCsv([]).split('\n')[0];
     expect(header).not.toMatch(/nombre|cedula|cédula|correo|email|telefono|teléfono/i);
+  });
+});
+
+
+describe('separación de CSV y respaldos', () => {
+  const sample: ResponseRecord = {
+    responses: all(3),
+    demographics: { area: 'Ventas, "Norte"' },
+    date: '2026-12-02',
+    comment: '@nota de ejemplo',
+  };
+
+  it('restaura sin prefijo ni pérdida el respaldo original', () => {
+    expect(fromCsv(toCsv([sample]))).toEqual({ records: [sample], errors: [] });
+  });
+
+  it.each(['=', '+', '-', '@', '＝', '＋', '－', '＠'])('neutraliza el marcador inicial %s en campos de texto', (marker) => {
+    const record = { ...sample, demographics: { area: marker + 'texto' }, comment: marker + 'texto' };
+    const parsed = fromCsv(toSpreadsheetCsv([record]));
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.records[0]?.comment).toBe("'" + marker + 'texto');
+    expect(parsed.records[0]?.demographics.area).toBe("'" + marker + 'texto');
+    expect(parsed.records[0]?.responses).toEqual(sample.responses);
+  });
+
+  it('preserva texto ordinario con comillas, comas y saltos', () => {
+    const ordinary = { ...sample, comment: 'Línea 1, "comentario"\nLínea 2' };
+    expect(fromCsv(toSpreadsheetCsv([ordinary]))).toEqual({ records: [ordinary], errors: [] });
   });
 });

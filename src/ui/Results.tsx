@@ -8,6 +8,7 @@ import {
   ResponseRecord,
   segmentBy,
   toCsv,
+  toSpreadsheetCsv,
 } from '../engine/aggregate';
 import { Card, DistributionBar, LevelBadge, buttonClass, ghostButtonClass } from './parts';
 import { Workspace } from './store';
@@ -110,14 +111,21 @@ export function Results({
           <button
             className={ghostButtonClass}
             disabled={records.length === 0}
-            onClick={() => download('respuestas-riesgo-psicosocial.csv', toCsv(records), 'text/csv;charset=utf-8')}
+            onClick={() => download('respuestas-riesgo-psicosocial.csv', toSpreadsheetCsv(records), 'text/csv;charset=utf-8')}
           >
-            Exportar CSV
+            CSV para hoja de cálculo
+          </button>
+          <button
+            className={ghostButtonClass}
+            disabled={records.length === 0}
+            onClick={() => download('respuestas-riesgo-psicosocial.psico-backup', toCsv(records), 'application/octet-stream')}
+          >
+            Guardar respaldo para la app
           </button>
           <button className={ghostButtonClass} onClick={() => fileRef.current?.click()}>
-            Importar CSV
+            Importar respaldo o CSV ficticio
           </button>
-          <input ref={fileRef} type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => handleImport(e.target.files?.[0])} />
+          <input ref={fileRef} type="file" accept=".psico-backup,.csv,text/csv" className="hidden" onChange={(e) => handleImport(e.target.files?.[0])} />
           <button
             className={ghostButtonClass}
             disabled={records.length === 0}
@@ -130,7 +138,7 @@ export function Results({
         </div>
         {importMessage && <p className="mt-2 text-sm text-neutral-700">{importMessage}</p>}
         <p className="mt-3 text-xs text-neutral-500">
-          Los datos se guardan solo en este navegador y no se envían a ningún servidor. Exporta el CSV como respaldo.
+          Los datos se guardan sin cifrado en este navegador. Abre el CSV de visualización en tu hoja de cálculo. El respaldo conserva valores originales: úsalo solo para importar a esta app; no lo abras en una hoja de cálculo.
         </p>
       </Card>
 

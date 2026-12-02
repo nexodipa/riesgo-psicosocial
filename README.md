@@ -1,5 +1,7 @@
 # Riesgo psicosocial
 
+[English overview](#english-overview)
+
 Captura, cálculo e informe del **Cuestionario de evaluación de riesgo psicosocial del Ministerio del Trabajo del Ecuador** (58 ítems, 8 dimensiones). Proyecto de Nexo Digital Partners.
 
 > Demostración independiente. Usa únicamente datos ficticios. No es una herramienta oficial del Ministerio ni una evaluación laboral real.
@@ -30,6 +32,10 @@ La guía no define cómo consolidar a varias personas ni un tamaño mínimo de m
 - Recolección remota con enlace anónimo (requiere servidor, consentimiento informado y revisión de la Ley Orgánica de Protección de Datos Personales: etnia, género y salud son datos sensibles).
 - Comparación entre aplicaciones de distintos años.
 - Plan de acción y documentación para el registro en el SUT.
+
+## English overview
+
+This is an independent TypeScript/React prototype for turning responses to Ecuador's workplace psychosocial risk questionnaire into group-level reports. It demonstrates keyboard data entry, browser-based forms, and printable summaries. Use synthetic records only. It is not an official tool or a substitute for a workplace assessment, and browser storage is not encrypted. To run it locally, see [Development](#desarrollo).
 
 ## Desarrollo
 

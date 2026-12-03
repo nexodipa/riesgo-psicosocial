@@ -1,10 +1,10 @@
 # Riesgo psicosocial
 
-[English overview](#english-overview)
+Prototipo independiente de Nexo Digital Partners para convertir respuestas ficticias de un cuestionario laboral en un resumen de grupo imprimible. La captura y el cálculo toman como referencia el **Cuestionario de evaluación de riesgo psicosocial del Ministerio del Trabajo del Ecuador** (58 ítems, 8 dimensiones).
 
-Captura, cálculo e informe del **Cuestionario de evaluación de riesgo psicosocial del Ministerio del Trabajo del Ecuador** (58 ítems, 8 dimensiones). Proyecto de Nexo Digital Partners.
+> **Solo demostración con datos ficticios.** No es una herramienta oficial ni una evaluación laboral. El almacenamiento del navegador no está cifrado; no introduzcas información de trabajadores reales.
 
-> Demostración independiente. Usa únicamente datos ficticios. No es una herramienta oficial del Ministerio ni una evaluación laboral real.
+[Arranque local](#desarrollo) · [English overview](#english-overview)
 
 ## Qué resuelve
 
@@ -41,7 +41,9 @@ This is an independent TypeScript/React prototype for turning responses to Ecuad
 
 ```bash
 npm install
-npm test
 npm run dev
-npm run build
 ```
+
+Abre la dirección que imprime Vite. Para ver el flujo, captura una respuesta inventada por teclado o ítem a ítem, revisa la distribución por dimensión y abre el informe imprimible. Usa nombres, grupos y respuestas ficticios también en las exportaciones.
+
+`npm test` comprueba la lógica del prototipo; `npm run build` genera la compilación. Ninguno equivale a una evaluación de los riesgos de un lugar de trabajo.
